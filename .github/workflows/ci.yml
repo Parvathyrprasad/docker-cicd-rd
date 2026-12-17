@@ -1,0 +1,39 @@
+
+name: Docker CI Pipeline
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+
+  test:
+    name: Run Go Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run automated tests
+        run: go test -count=1 -v ./...
+
+  build-image:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: docker build -t docker-cicd-rd:${{ github.sha }} .
