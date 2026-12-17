@@ -25,8 +25,8 @@ func TestHealthEndpoint(t *testing.T) {
         t.Fatal(err)
     }
 
-    if response["status"] != "broken" {
-    t.Errorf("Expected status broken, got %s", response["status"])
+    if response["status"] != "ok" {
+    t.Errorf("Expected status ok, got %s", response["status"])
 }
 }
 
